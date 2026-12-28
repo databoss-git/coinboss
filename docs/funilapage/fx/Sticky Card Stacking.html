@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Stacking Cards - Pure HTML & CSS</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Area pengantar agar terlihat efek scroll */
+    .spacer-top, .spacer-bottom {
+      min-height: 45vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .spacer-top h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .spacer-top p {
+      color: var(--text-muted);
+    }
+
+    /* Pembungkus utama section */
+    .stack-section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 6rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      margin-top: 0.25rem;
+    }
+
+    /* PENTING: Jangan beri overflow: hidden pada container ini */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      /* Mengaktifkan CSS Scroll-Driven Animation modern */
+      view-timeline-name: --cards-timeline;
+      view-timeline-axis: block;
+    }
+
+    .card {
+      position: sticky;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 -8px 25px -5px rgba(15, 23, 42, 0.07);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: top center;
+
+      /* Animasi halus mengecil saat tertumpuk (Browser modern) */
+      animation: shrink-card linear forwards;
+      animation-timeline: --cards-timeline;
+    }
+
+    /* Mengatur posisi berhenti (sticky top) bertingkat agar header tetap terlihat */
+    .card:nth-child(1) {
+      top: 40px;
+      animation-range: exit-crossing 0% exit-crossing 25%;
+    }
+    .card:nth-child(2) {
+      top: 64px;
+      animation-range: exit-crossing 20% exit-crossing 50%;
+    }
+    .card:nth-child(3) {
+      top: 88px;
+      animation-range: exit-crossing 45% exit-crossing 75%;
+    }
+    .card:nth-child(4) {
+      top: 112px;
+      animation-range: exit-crossing 70% exit-crossing 100%;
+    }
+
+    /* Animasi skala kecil saat kartu tertimpa kartu di bawahnya */
+    @keyframes shrink-card {
+      to {
+        transform: scale(0.96);
+        filter: brightness(0.97);
+      }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .card-step {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spacer-top">
+    <h1>Scroll ke Bawah ↓</h1>
+    <p>Lihat bagaimana kartu tertahan dan bertumpuk rapi tanpa JavaScript.</p>
+  </div>
+
+  <section class="stack-section">
+    <div class="section-header">
+      <span class="section-tag">03 Jalur Belajar</span>
+      <h2>Pilih jalur yang paling dekat sama tujuanmu.</h2>
+    </div>
+
+    <div class="cards-stack">
+      <!-- Kartu 1 -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Akademi</span>
+            <span class="card-step">01 / 04</span>
+          </div>
+          <h3>Paham data dulu, baru pegang tools.</h3>
+          <p>Kelas terpandu dari nol: mengenal, mengelola, membaca, dan menyampaikan data dengan kritis.</p>
+        </div>
+        <ul>
+          <li>Empat pilar literasi data, satu konsep per materi</li>
+          <li>Latihan interaktif di tiap pembahasan</li>
+        </ul>
+      </article>
+
+      <!-- Kartu 2 -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">SQL & Database</span>
+            <span class="card-step">02 / 04</span>
+          </div>
+          <h3>Bisa SQL dari nulis query langsung.</h3>
+          <p>Soal bertingkat yang dicek otomatis setiap kali kode dijalankan untuk melatih logika analisis.</p>
+        </div>
+        <ul>
+          <li>Tantangan interaktif bertingkat dari dasar hingga JOIN</li>
+          <li>Studi kasus transaksi bisnis nyata</li>
+        </ul>
+      </article>
+
+      <!-- Kartu 3 -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Spreadsheet</span>
+            <span class="card-step">03 / 04</span>
+          </div>
+          <h3>Olah laporan kerja tanpa rumus rumit.</h3>
+          <p>Latihan membersihkan data, membuat tabel rekap, dan merancang dashboard ringkas.</p>
+        </div>
+        <ul>
+          <li>Skenario kerja harian (operasional & penjualan)</li>
+          <li>Fokus pada fungsi esensial XLOOKUP & Pivot</li>
+        </ul>
+      </article>
+
+      <!-- Kartu 4 -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Python & ETL</span>
+            <span class="card-step">04 / 04</span>
+          </div>
+          <h3>Otomatisasi pipeline dan analisis skala besar.</h3>
+          <p>Mengolah puluhan ribu baris data dan membangun alur ekstraksi data otomatis.</p>
+        </div>
+        <ul>
+          <li>Manipulasi data tabular menggunakan Pandas</li>
+          <li>Visualisasi tren dan otomatisasi skrip harian</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="spacer-bottom">
+    <p>Akhir dari tumpukan kartu.</p>
+  </div>
+
+</body>
+</html>
