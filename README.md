@@ -14,3 +14,6 @@
 * `notebooks/` — Eksplorasi data (EDA), uji statistik *return* harian, dan visualisasi *drawdown*.
 * `src/` — Skrip Python untuk kalkulasi indikator teknikal, simulasi *fee/tax*, dan *backtesting*.
 * `docs/` — Dokumentasi aturan strategi (*trading plan*) dan catatan evaluasi.
+
+
+https://share.google/aimode/YcYaSHW5C8qGNDrZQ
